@@ -7,7 +7,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 
 // Villager trades. The server sends them in their own packet, which Flashback doesn't record.
 // selected and scroll are the clicked trade and the list position on the screen.
-public record MerchantState(MerchantOffers offers, int xp, int level, boolean showProgress, boolean canRestock, int selected, int scroll) {
+public record MerchantState(MerchantOffers offers, int xp, int level, boolean showProgress, boolean canRestock, int selected, double scroll) {
 
     public boolean same(MerchantState other) {
         if (other == null) return false;
@@ -40,7 +40,7 @@ public record MerchantState(MerchantOffers offers, int xp, int level, boolean sh
         buf.writeBoolean(state.showProgress);
         buf.writeBoolean(state.canRestock);
         buf.writeVarInt(state.selected);
-        buf.writeVarInt(state.scroll);
+        buf.writeDouble(state.scroll);
     }
 
     public static MerchantState decode(RegistryFriendlyByteBuf buf) {

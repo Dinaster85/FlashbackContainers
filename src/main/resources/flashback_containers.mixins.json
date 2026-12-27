@@ -10,7 +10,7 @@
         "MixinInventoryScreen",
         "MixinMainMenuBar",
         "MixinMinecraft",
-        "MixinRecipeBookComponent",
+        "MixinAbstractWidget",
         "MixinReplayServer",
         "MixinReplayUI",
         "MixinScreen"

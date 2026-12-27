@@ -1,7 +1,6 @@
 package me.dinaster85.flashbackcontainers.mixin;
 
 import me.dinaster85.flashbackcontainers.PhantomContainerRenderer;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinHud {
 
     @Inject(method = "extractHotbarAndDecorations", at = @At("TAIL"))
-    private void drawContainer(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        PhantomContainerRenderer.extract(graphics, deltaTracker);
+    private void drawContainer(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        PhantomContainerRenderer.extract(graphics);
     }
 }

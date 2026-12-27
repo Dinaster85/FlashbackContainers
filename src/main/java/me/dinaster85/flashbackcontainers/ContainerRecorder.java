@@ -225,8 +225,8 @@ public class ContainerRecorder {
         if (!(menu instanceof MerchantMenu merchantMenu)) return state;
 
         // the selected trade and the scroll position only exist on the screen
-        int selected = screen instanceof MerchantScreen merchantScreen ? merchantScreen.shopItem : 0;
-        int scroll = screen instanceof MerchantScreen merchantScreen ? merchantScreen.scrollOff : 0;
+        int selected = screen instanceof MerchantScreen merchantScreen ? merchantScreen.selectedOfferIndex : 0;
+        double scroll = screen instanceof MerchantScreen merchantScreen ? merchantScreen.tradeArea.getScrollAmount() : 0;
         MerchantState merchant = new MerchantState(merchantMenu.getOffers().copy(), merchantMenu.getTraderXp(), merchantMenu.getTraderLevel(),
                                                    merchantMenu.showProgressBar(), merchantMenu.canRestock(), selected, scroll);
         return new ContainerState(state.containerId(), typeId, title, state.items(), state.carried(), state.data(), merchant);
