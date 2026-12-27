@@ -99,7 +99,7 @@ public class PhantomContainerRenderer {
     }
 
     // called at the end of Hud#extractHotbarAndDecorations, so only when the hotbar is shown
-    public static void extract(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void extract(GuiGraphicsExtractor graphics) {
         if (!Flashback.isInReplay()) {
             discard();
             return;
@@ -131,7 +131,7 @@ public class PhantomContainerRenderer {
         }
 
         ContainersConfig config = ContainersConfig.get();
-        float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+        float partialTick = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float now = ticks + partialTick;
 
         PossessedPlayerData viewerData = PossessedPlayerData.apply(minecraft);
@@ -163,8 +163,8 @@ public class PhantomContainerRenderer {
                 mouseY = screen.topPos + Math.round(mouse.y());
             }
 
-            screen.extractBackground(graphics, mouseX, mouseY, 0);
-            screen.extractRenderState(graphics, mouseX, mouseY, 0);
+            screen.extractBackground(graphics);
+            screen.extractRenderState(graphics);
 
             if (!animator.isEmpty()) {
                 graphics.nextStratum();
@@ -178,7 +178,7 @@ public class PhantomContainerRenderer {
             }
 
             // vanilla draws the tooltip only for a real open screen
-            if (isTooltipShown()) graphics.extractDeferredElements(mouseX, mouseY, partialTick);
+            if (isTooltipShown()) graphics.extractDeferredElements();
 
             // only now that the container is on screen, never after an error
             if (config.hideOtherHud) OtherHudHider.enable();
@@ -222,8 +222,10 @@ public class PhantomContainerRenderer {
         menu.setSelectionHint(merchant.selected());
 
         if (screen instanceof MerchantScreen merchantScreen) {
-            merchantScreen.shopItem = merchant.selected();
-            merchantScreen.scrollOff = merchant.scroll();
+            merchantScreen.selectedOfferIndex = merchant.selected();
+            if (merchantScreen.tradeArea != null) {
+                merchantScreen.tradeArea.setScrollAmount(merchant.scroll());
+            }
         }
     }
 

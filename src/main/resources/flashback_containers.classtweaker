@@ -4,18 +4,19 @@ classTweaker v1 official
 accessible class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor
 accessible method net/minecraft/client/gui/screens/MenuScreens getConstructor (Lnet/minecraft/world/inventory/MenuType;)Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;
 
-# Lay out the phantom screen for the current GUI size
-accessible method net/minecraft/client/gui/screens/Screen init (II)V
-# In case it is protected in 26.2 (harmless if already public)
-accessible method net/minecraft/client/gui/screens/Screen extractBackground (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
-
 # Window position: mouse is recorded relative to it, flying items are drawn relative to it
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
 
 # Villager screen: the selected trade and the scroll position of the trade list
-accessible field net/minecraft/client/gui/screens/inventory/MerchantScreen shopItem I
-accessible field net/minecraft/client/gui/screens/inventory/MerchantScreen scrollOff I
+accessible field net/minecraft/client/gui/screens/inventory/MerchantScreen selectedOfferIndex I
+accessible field net/minecraft/client/gui/screens/inventory/MerchantScreen tradeArea Lnet/minecraft/client/gui/components/ScrollableLayout;
 
 # Numeric fields of a menu: furnace progress, brewing time, enchantment costs, anvil cost...
 accessible field net/minecraft/world/inventory/AbstractContainerMenu dataSlots Ljava/util/List;
+
+# Mouse position
+accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
+accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I
+mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
+mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I

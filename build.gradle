@@ -42,11 +42,11 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    compileOnly("maven.modrinth:flashback:${project.flashback_version}") {
+    implementation("maven.modrinth:flashback:${project.flashback_version}") {
         transitive = false
     }
 
-    compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") {
+    implementation("com.terraformersmc:modmenu:${project.modmenu_version}") {
         transitive = false
     }
 }
